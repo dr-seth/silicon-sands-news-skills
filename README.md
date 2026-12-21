@@ -24,3 +24,7 @@ They are published as a worked example of how an AI-assisted publication is run.
 ## What was removed
 
 Audience figures and the name of the secret that holds the chart API token were removed before publishing. Where the skills refer to a secret, substitute your own.
+
+## License
+
+Copyright Dr. Seth Dobrin. Licensed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0). You may share and adapt this material for non-commercial purposes with attribution. See `LICENSE`.
