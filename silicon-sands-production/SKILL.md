@@ -80,7 +80,7 @@ A long weekly is never a TECH-EXTRA. The label is always explicit.
 9. **How to read the next claim.** A short numbered checklist the reader can reuse the next time the topic comes up.
 10. **Where the money goes.** The investment consequences, in the order you expect them to arrive.
 11. **What to Do About It.** Two bullets each for VCs and LPs, senior executives, and founders. Each bullet leads with an action. Prefer bullets that carry a fact found nowhere else in the piece.
-12. **"Let's Wrap This Up".** Two short paragraphs ending on a positioning question.
+12. **"Let's Wrap This Up".** Two short paragraphs ending on a positioning question. Then one line on its own: "Hit reply and tell me. I read every one."
 13. **Footer.** The welcome block, then the disclaimer.
 
 Section headings in the body are argumentative claims in sentence case ("Every security budget assumes a slow attacker"), never labels ("Background").
