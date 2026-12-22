@@ -96,7 +96,14 @@ A good weekly topic is:
 - **An idea that outlasts the week.** The test: would the piece still teach something in three months?
 - **Teachable.** There is a mechanism most readers have not seen explained.
 - **Pegged.** Something dated in the last one to two weeks proves it.
-- **New.** Check the archive, and flag any overlap with recent issues.
+- **New.** Check the history, and flag any overlap with recent issues.
+
+**Reading the archive.** Do not look at Substack at all: no connector, no website, no web search for past issues. The full text of every published issue is in the `History` folder of the Silicon Sands News shared drive (`Marketing-Comms/Silicon Sands News/History`), one Markdown file per issue in `issues/`, named `YYYY-MM-DD-slug.md`.
+
+- **On Seth's machine,** run `python3 -I history.py list 8` in that folder for the latest issues and `python3 -I history.py search <words>` to search every issue.
+- **In a cloud run,** use the Google Drive connector on the `issues` folder (folder ID `<your-folder-id>`): `parentId = '<folder ID>' and title contains 'YYYY-MM'` to list recent files, and `parentId = '<folder ID>' and fullText contains '<keyword>'` to search.
+- Read the 8 newest issues in full before proposing topics, and search the whole history for each candidate. Report overlapping issues by title and date.
+- If the newest file is more than 8 days old, say so before proposing anything, because an issue may be missing.
 
 What the archive says about topics, on opens only:
 
@@ -168,7 +175,7 @@ If Playwright is not installed, render the same template with headless Chrome at
 4. **Gate.** From the `silicon-sands-standards` skill folder, run `python3 scripts/voicecheck.py [slug].md --newsletter` (or `--tech-extra`) and fix every hard failure before handing over.
 5. **Charts.** Build unpublished, show previews, publish on approval.
 6. **Cover.** Generate and check.
-7. **Handoff.** The deliverable is the Markdown file with the Datawrapper links in place, plus the cover. Access to Substack fails often, so a Substack draft is optional and never a blocker. If you do create one, save it as a draft and never click Publish. Seth does the final review and publishes.
+7. **Handoff.** The deliverable is the Markdown file with the Datawrapper links in place, plus the cover. Access to Substack fails often, so a Substack draft is optional and never a blocker. If you do create one, save it as a draft and never click Publish. Seth does the final review and publishes. Before you report the issue as done, add the final Markdown file to the history: on Seth's machine with `python3 -I history.py add <final draft.md> --date <publication date> --subtitle "<subtitle>"`, in a cloud run by creating `YYYY-MM-DD-slug.md` in the `issues` folder through the Google Drive connector.
 
 In the handoff note, always list: unverified links, figures that came from secondary coverage, anything left as a bracketed note for Seth, and any standard that was bent and why.
 
@@ -185,7 +192,7 @@ In the handoff note, always list: unverified links, figures that came from secon
 These are unresolved. Do not settle them on Seth's behalf. Each has an interim default so work can continue.
 
 1. **TECH-EXTRA length.** `silicon-sands-standards` sets 35,000 to 45,000 words. In the archive, length shows no relationship with opens, and issues at 12,000 to 18,000 words performed as well as those at 26,000 to 35,000. Opens cannot measure whether the longer pieces are read or bookmarked more. Decide which target stands. *Until then:* ask Seth for the target before drafting a TECH-EXTRA.
-2. **The "~35,000 industry leaders" line in the welcome block.** Check the figure against the latest subscriber export and decide what the block should say. *Until then:* keep the current wording and put a bracketed note beside it.
+2. **The subscriber figure in the welcome block.** Settled in December 2026: the block says "more than 29,000", which is the count Substack shows on the publication's own page. Recheck it against that page each quarter.
 3. **Bullets against the 15% limit.** "What to Do About It" adds six bullets and the checklist adds four or five. Confirm the linter's bullet limit still suits the new template. *Until then:* if the template's own bullets trip the warning, say so in the handoff note.
 4. **"Let's Dive Into It.." against the linter.** `voicecheck.py` flags the phrase as a dead phrase, and it is a fixture of every issue. Either exempt it in the linter or retire it. *Until then:* expect one hard-rule hit from it on every draft, leave the phrase in, and report the hit.
 

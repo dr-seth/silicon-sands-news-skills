@@ -144,7 +144,7 @@ Seth does not pretend to be neutral. He openly states preferences and assessment
 
 These blocks carry over unchanged. `silicon-sands-production` section 4 says where each one sits.
 
-**Welcome block** (in the footer, above the disclaimer): "Welcome to Silicon Sands News—the go-to newsletter for investors, senior executives, and founders navigating the intersection of AI, deep tech, and innovation. Join ~35,000 industry leaders across all 50 U.S. states and 117 countries—including top VCs from Sequoia Capital, Andreessen Horowitz (a16z), Accel, NEA, Bessemer Venture Partners, Khosla Ventures, and Kleiner Perkins." Then: "Our readership also includes decision-makers from Apple, Amazon, NVIDIA, and OpenAI..."
+**Welcome block** (in the footer, above the disclaimer): "Welcome to Silicon Sands News—the go-to newsletter for investors, senior executives, and founders navigating the intersection of AI, deep tech, and innovation. Join more than 29,000 industry leaders across all 50 U.S. states and 117 countries—including top VCs from Sequoia Capital, Andreessen Horowitz (a16z), Accel, NEA, Bessemer Venture Partners, Khosla Ventures, and Kleiner Perkins." Then: "Our readership also includes decision-makers from Apple, Amazon, NVIDIA, and OpenAI..."
 
 The reader count in that block is an open decision for Seth. See `silicon-sands-production` section 12.
 

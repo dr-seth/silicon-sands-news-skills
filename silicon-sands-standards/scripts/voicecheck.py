@@ -43,7 +43,8 @@ BANNED_3B = [
  (r"to put this in perspective","To put this in perspective"),
  (r"what makes this particularly interesting","What makes this particularly interesting"),
  (r"the implications here are","The implications here are"), (r"in other words","In other words"),
- (r"it goes without saying","It goes without saying"), (r"\bnobody\b","nobody"),
+ (r"it goes without saying","It goes without saying"), (r"in plain english","In plain English"),
+ (r"plain-english version","The plain-English version"), (r"\bnobody\b","nobody"),
  (r"most people don'?t realize","most people don't realize"),
  (r"in this (?:article|chapter|book),? I will","In this chapter I will"),
 ]
@@ -83,6 +84,36 @@ HEDGE = (r"\bI think\b|\bprobably\b|\bmaybe\b|\bI'd (?:argue|note|treat|guess|sa
          r"\bseems? to me\b|\bI expect\b|\blikely\b|\bmight\b|\bI'm not (?:sure|certain)\b|"
          r"\bhard to say\b|\bkinda\b")
 
+# 3G: substitutes for banned items, grouped by the job the phrase does. Reported for review, never a hard
+# failure, because some of these words are legitimate in context ("critical infrastructure").
+SUBSTITUTES = [
+ (r"here'?s the (?:catch|kicker|deal|rub)\b", "announcer"), (r"\bthe (?:reality|truth) is\b", "announcer"),
+ (r"\bthe (?:key|main) (?:point|takeaway)\b", "announcer"), (r"\bthe bottom line\b", "announcer"),
+ (r"\bthe upshot\b", "announcer"), (r"\bwhat this means\b", "announcer"), (r"\bhere'?s why\b", "announcer"),
+ (r"\bconsider this\b", "announcer"), (r"here'?s the thing", "announcer"),
+ (r"\b(?:put simply|simply put)\b", "translator"), (r"\bin (?:simple|plain|layman'?s) (?:terms|english|language)\b", "translator"),
+ (r"\bplain-english\b", "translator"), (r"\b(?:boiled|stripped) down\b", "translator"),
+ (r"\bthe short version\b", "translator"), (r"\bthink of it (?:as|like)\b", "translator"),
+ (r"(?:^|[.!?]\s)in short\b", "translator"), (r"\b(?:on|in) one line\b", "translator"),
+ (r"\b(?:frankly|candidly|admittedly)\b", "sincerity marker"), (r"\bto be (?:clear|fair)\b", "sincerity marker"),
+ (r"\blet'?s be real\b", "sincerity marker"), (r"\btruth be told\b", "sincerity marker"),
+ (r"\bmake no mistake\b", "sincerity marker"),
+ (r"\b(?:critical|vital|essential|fundamental|profound|remarkable|striking|notable|significant)(?:ly)?\b", "importance word"),
+ (r"(?:^|[.!?]\s)(?:notice|note that|consider|picture this|think about|sit with that|look closely|look at where|remember)\b", "reader command"),
+ (r"\bread that\b", "reader command"),
+ (r"\brather than\b", "soft reframe"), (r"\binstead of\b", "soft reframe"), (r"\bmore than just\b", "soft reframe"),
+ (r"\bgoes beyond\b", "soft reframe"), (r"\bthe real (?:story|question|issue)\b", "soft reframe"),
+ (r"\bwhat actually matters\b", "soft reframe"), (r"\bfar from\b", "soft reframe"),
+ (r"\bit turns out\b", "soft reframe"), (r"\bin reality\b", "soft reframe"),
+ (r"\butiliz\w+", "inflated verb"), (r"\btap(?:s|ped|ping)? into\b", "inflated verb"),
+ (r"\bcapitaliz\w+ on\b", "inflated verb"), (r"\bpav(?:e|es|ed|ing) the way\b", "inflated verb"),
+ (r"\bopen(?:s|ed|ing)? the door\b", "inflated verb"), (r"\bdoubl(?:e|es|ed|ing) down\b", "inflated verb"),
+ (r"\breshap\w+", "inflated verb"),
+ (r"(?:^|[.!?]\s)(?:what'?s more|beyond that|plus|equally|notably|importantly|crucially|ultimately|in essence)\b", "connector"),
+ (r"\bthe (?:result|reason|problem|catch|answer)\?", "drum roll"),
+ (r"\bthat(?:'s| is) the (?:point|whole game)\b", "echo closer"), (r"\bthat changes the math\b", "echo closer"),
+]
+
 HARD = {"3A", "3B", "3C", "3D", "3E", "3F", "EMDASH"}
 
 # word-count bands and expectations per publication format
@@ -106,7 +137,7 @@ TARGETS = {
     "hedges_per_1k": (0.5, None),
 }
 
-LABELS = {
+LABELS = {"3G": "Substitutes (3G, review each)", 
     "3A": "Banned vocabulary",
     "3B": "Dead phrases",
     "3C": "Dead transitions",
@@ -187,7 +218,7 @@ def analyse(path, mode=None):
 
     scan(BANNED_3B, "3B"); scan(BANNED_3C, "3C"); scan(BANNED_3D, "3D"); scan(BANNED_3E, "3E")
     scan(REFRAME, "3F"); scan(COPULATIVE, "COP"); scan(PUFFERY, "4A")
-    scan(META, "4E"); scan(CUTOFF, "4G"); scan(LEAKAGE, "4H")
+    scan(META, "4E"); scan(CUTOFF, "4G"); scan(LEAKAGE, "4H"); scan(SUBSTITUTES, "3G")
     scan([(PARTICIPLE, "participle phrase")], "4F")
     scan([(r"\bfrom [a-z][a-z\- ]{3,28} to [a-z][a-z\- ]{3,28}\b", "from X to Y")], "4C")
 
@@ -302,7 +333,7 @@ def main():
     print(f"{'RULE':34}{'HITS':>6}{'PER 1K':>9}")
     print("-" * 49)
     fails = 0
-    for k in ["3F", "EMDASH", "3A", "3B", "3C", "3D", "3E", "COP", "4A", "4B", "4C", "4E", "4F", "4G", "4H"]:
+    for k in ["3F", "EMDASH", "3A", "3B", "3C", "3D", "3E", "3G", "COP", "4A", "4B", "4C", "4E", "4F", "4G", "4H"]:
         n = counts.get(k, 0)
         flag = "  FAIL" if (n and k in HARD) else ""
         if n and k in HARD:
@@ -367,7 +398,7 @@ def main():
             print(f"  ** {len(loose)} section(s) reading formal (contractions below 6/1k) **")
 
     if not quiet:
-        for k in ["3F", "EMDASH", "3A", "3B", "3C", "3D", "3E", "4E", "4F", "4G", "4H"]:
+        for k in ["3F", "EMDASH", "3A", "3B", "3C", "3D", "3E", "3G", "4E", "4F", "4G", "4H"]:
             if not hits.get(k):
                 continue
             print(f"\n--- {LABELS[k]} ({counts[k]})")

@@ -62,6 +62,29 @@ The linter reports word-count band, wrap-up presence, citation density, bullet p
 
 **Section drift is where the finding usually is** on TECH-EXTRA. Read down the columns for one section that doesn't match its neighbours. Three warnings fire automatically: rhythm split, dry sections (hedging below 0.3/1k), and formal sections (contractions below 6/1k).
 
+### Substitutes (3G)
+
+A banned list fails in one predictable way: ban "crucial" and the draft says "critical"; ban "Here's the thing" and it says "Here's the catch". The ban is on the job the phrase does, and the list only shows examples of it.
+
+The linter reports these under **Substitutes (3G)**. They are not hard failures, because some are legitimate in context ("critical infrastructure"). Read each hit and apply the test below.
+
+| Family | The job it does | Fix |
+|---|---|---|
+| Announcers | Tells the reader a point is coming | Delete it. Start with the point |
+| Translators | Promises a simpler version | Delete it and write the simple sentence |
+| Sincerity markers | Claims candour | Delete it |
+| Importance words | Asserts that something matters | Give the consequence: a number, a date, who loses money |
+| Reader commands | Orders the reader to pay attention | State what you want them to see |
+| Soft reframes | Knocks down a claim to set up the real one | Write the positive claim alone |
+| Inflated verbs | Makes an ordinary action sound strategic | "use", "make", "get", "pay", "cut", plus the object |
+| Connectors | Glues paragraphs that do not follow | Cut it, or use And, But, So |
+| Drum rolls | Sets up a reveal | Say the result |
+| Echo closers | Restates the paragraph as a slogan | End on the last fact |
+
+**The test.** Delete the phrase and reread the sentence. If it still says the same thing, the phrase was filler. If it now says nothing, replace it with a fact. Never go looking for a synonym.
+
+**Two checks the linter cannot do.** Read the first four words and the last four words of each paragraph, where substitutes collect. And rewrite any framing phrase or sentence shape that appears twice in the piece.
+
 ## Rhythm calibration
 
 Targets, from the finished *Reality Wins* manuscript:
