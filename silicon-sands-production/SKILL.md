@@ -179,6 +179,17 @@ If Playwright is not installed, render the same template with headless Chrome at
 6. **Cover.** Generate and check.
 7. **Handoff.** The deliverable is the Markdown file with the Datawrapper links in place, plus the cover. Access to Substack fails often, so a Substack draft is optional and never a blocker. If you do create one, save it as a draft and never click Publish. Seth does the final review and publishes. Before you report the issue as done, add the final Markdown file to the history: on Seth's machine with `python3 -I history.py add <final draft.md> --date <publication date> --subtitle "<subtitle>"`, in a cloud run by creating `YYYY-MM-DD-slug.md` in the `issues` folder through the Google Drive connector.
 
+**LinkedIn post.** Draft one LinkedIn post for every issue and save it as `[slug]-linkedin.md`. Seth posts it himself on publication day; never post it. Use this shape, in about 150 to 200 words:
+
+1. The idea in one line.
+2. Why it held until now, in two lines.
+3. The week's proof: two or three dated facts, each taken from the issue.
+4. What it means for a founder, an investor or an executive.
+5. The closing question from the issue.
+6. The link to the issue, with a note that it is free this week.
+
+Offer two alternative first lines. Name the chart from the issue that should be attached as an image. Every fact must already be in the issue, and the writing rules apply to the post as they do to the issue. The link stops working for non-paying readers after 7 days, so the post has to go out in the issue's first week.
+
 In the handoff note, always list: unverified links, figures that came from secondary coverage, anything left as a bracketed note for Seth, and any standard that was bent and why.
 
 ## 11. Measuring whether the new format works
