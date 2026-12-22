@@ -28,7 +28,7 @@ COVER_HTML_TEMPLATE = """<!DOCTYPE html>
   body {{
     width: 1080px;
     height: 1080px;
-    background: #1a1a6e;
+    background: #0f3d3e;
     font-family: Arial, Helvetica, sans-serif;
     position: relative;
     overflow: hidden;
@@ -39,8 +39,8 @@ COVER_HTML_TEMPLATE = """<!DOCTYPE html>
     left: 100px;
     right: 10px;
     bottom: 30px;
-    background: #e8a012;
-    border: 4px solid #c4880e;
+    background: #7fd1ae;
+    border: 4px solid #5fb893;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -58,7 +58,7 @@ COVER_HTML_TEMPLATE = """<!DOCTYPE html>
   }}
   .bg-bars .bar {{
     width: 56px;
-    background: #b07c0a;
+    background: #3f9c78;
     border-radius: 0;
   }}
   .arrows {{
@@ -83,7 +83,7 @@ COVER_HTML_TEMPLATE = """<!DOCTYPE html>
   .subtitle {{
     font-size: 52px;
     font-weight: 700;
-    color: #1a1a6e;
+    color: #0f3d3e;
     line-height: 1.15;
     margin-top: 20px;
     position: relative;
@@ -95,7 +95,7 @@ COVER_HTML_TEMPLATE = """<!DOCTYPE html>
     right: 50px;
     font-size: 36px;
     font-weight: 400;
-    color: #9a7520;
+    color: #2f7f66;
     letter-spacing: 4px;
     z-index: 2;
   }}
@@ -120,13 +120,13 @@ COVER_HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="bar" style="height: 600px;"></div>
     </div>
     <div class="arrows">
-      <svg viewBox="0 0 300 300" fill="none" stroke="#1a1a6e" stroke-width="3">
+      <svg viewBox="0 0 300 300" fill="none" stroke="#0f3d3e" stroke-width="3">
         <line x1="20" y1="280" x2="140" y2="80"/>
-        <polygon points="135,70 145,90 130,88" fill="#1a1a6e" stroke="none"/>
+        <polygon points="135,70 145,90 130,88" fill="#0f3d3e" stroke="none"/>
         <line x1="80" y1="280" x2="200" y2="60"/>
-        <polygon points="195,50 205,70 190,68" fill="#1a1a6e" stroke="none"/>
+        <polygon points="195,50 205,70 190,68" fill="#0f3d3e" stroke="none"/>
         <line x1="140" y1="280" x2="260" y2="40"/>
-        <polygon points="255,30 265,50 250,48" fill="#1a1a6e" stroke="none"/>
+        <polygon points="255,30 265,50 250,48" fill="#0f3d3e" stroke="none"/>
       </svg>
     </div>
     <div class="title">{title}</div>

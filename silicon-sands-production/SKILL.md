@@ -128,17 +128,17 @@ What the archive says about topics, on opens only:
 - **Every figure is a live Datawrapper chart, graph, or table.** Do not put PNG exports in the issue; they do not render correctly. Use a static image only when the content cannot be expressed as a chart, graph, or table.
 - **Every figure ships with its CSV**, and Seth gets three visualization options per figure, per the house standard.
 - **House style.** The finding is the title. Byline "Silicon Sands News". Source line in the footer.
-- **Colours.** Use these five, in this order, and no others:
+- **Colours.** The palette from January 2027 is pine and mint. Use these five, in this order, and no others. Charts published in 2026 keep the old navy and gold:
 
 | Order | Name | Hex | Use |
 |---|---|---|---|
-| 1 | Navy | `#1c1c6e` | The main series, or the only series |
-| 2 | Gold | `#E8A013` | The second series, or the one value being called out |
-| 3 | Periwinkle | `#9aa0c8` | The third series, or a muted comparison |
-| 4 | Teal | `#1f8a8a` | The fourth series |
+| 1 | Pine | `#0f3d3e` | The main series, or the only series |
+| 2 | Mint | `#7fd1ae` | The second series, or the one value being called out |
+| 3 | Mist | `#b9c4c0` | The third series, or a muted comparison |
+| 4 | Clay | `#e07a5f` | The fourth series |
 | 5 | Grey | `#8a8a8a` | The fifth series, "other", or background context |
 
-A one-series chart is all navy. To call out one bar, make it gold and leave the rest navy. Never skip ahead in the order, and if a chart needs a sixth colour, group categories or split the chart.
+A one-series chart is all pine. To call out one bar, make it mint and leave the rest pine. Never skip ahead in the order, and if a chart needs a sixth colour, group categories or split the chart.
 
 - Tables are fine when the content is a timeline or a side-by-side comparison.
 - Mark anything not to scale in a note on the chart itself.
@@ -154,9 +154,9 @@ https://datawrapper.dwcdn.net/ID/
 
 ## 9. Cover image
 
-1080 by 1080, from the template in `substack-publisher/scripts/generate_cover.py` (it takes `--title`, `--subtitle` and `--output`): navy background, offset gold card, bar and arrow motifs, "SILICON SANDS" mark. Title in black, subtitle in navy.
+1080 by 1080, from the template in `substack-publisher/scripts/generate_cover.py` (it takes `--title`, `--subtitle` and `--output`): pine background, offset mint card, bar and arrow motifs, "SILICON SANDS" mark. Title in black, subtitle in pine.
 
-The template's navy and gold (`#1a1a6e`, `#e8a012`) differ from the chart values by a shade too small to see; leave the template as it is.
+The template uses the same pine and mint as the charts.
 
 If Playwright is not installed, render the same template with headless Chrome at 1080 by 1080. Look at the result and confirm nothing is clipped.
 

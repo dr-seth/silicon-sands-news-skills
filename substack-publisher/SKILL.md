@@ -168,15 +168,15 @@ Use the bundled `scripts/generate_cover.py` script (or create cover.html + scree
 
 **Brand specifications:**
 - **Canvas**: 1080×1080px
-- **Background**: Navy blue `#1a1a6e`
-- **Card**: Gold `#e8a012` with offset positioning — thick navy border on left (100px), thin margins on top/right/bottom (30px top, 10px right, 30px bottom)
-- **Card border**: 4px solid `#c4880e`
+- **Background**: Pine `#0f3d3e`
+- **Card**: Mint `#7fd1ae` with offset positioning — thick pine border on left (100px), thin margins on top/right/bottom (30px top, 10px right, 30px bottom)
+- **Card border**: 4px solid `#5fb893`
 - **Decorative elements**:
-  - Ascending bar chart in bottom-right (opacity 0.22, color `#b07c0a`, 14 bars, 56px wide, 8px gap)
-  - Three trend arrows upper-right (opacity 0.15, navy stroke)
-- **Title**: Black, 88px, weight 900, positioned over the gold card
-- **Subtitle**: Navy `#1a1a6e`, 52px, weight 700
-- **Brand mark**: "SILICON SANDS" in muted gold `#9a7520`, 36px, bottom-right, letter-spacing 4px
+  - Ascending bar chart in bottom-right (opacity 0.22, color `#3f9c78`, 14 bars, 56px wide, 8px gap)
+  - Three trend arrows upper-right (opacity 0.15, pine stroke)
+- **Title**: Black, 88px, weight 900, positioned over the mint card
+- **Subtitle**: Pine `#0f3d3e`, 52px, weight 700
+- **Brand mark**: "SILICON SANDS" in muted mint `#2f7f66`, 36px, bottom-right, letter-spacing 4px
 
 The title and subtitle come from the issue's own title and subtitle.
 
@@ -187,7 +187,7 @@ playwright install chromium
 python scripts/generate_cover.py --title "Main Title" --subtitle "Subtitle Text"
 ```
 
-The offset navy border is a signature visual element, so the cover must match the brand exactly.
+The offset pine border is a signature visual element, so the cover must match the brand exactly.
 
 ---
 
