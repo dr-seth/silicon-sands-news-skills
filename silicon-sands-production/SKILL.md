@@ -163,6 +163,8 @@ https://datawrapper.dwcdn.net/ID/
 
 1080 by 1080, from the template in `substack-publisher/scripts/generate_cover.py` (it takes `--title`, `--subtitle` and `--output`): pine background, offset mint card, bar and arrow motifs, "SILICON SANDS" mark. Title in black, subtitle in pine.
 
+**TECH-EXTRA covers are inverted.** Same layout, opposite colours: mint background (`#7fd1ae`), pine card (`#0f3d3e`), white title, mint subtitle. Run the script with `--tech-extra`, or call `cover_html(title, subtitle, tech_extra=True)` when rendering with headless Chrome. Weekly covers stay pine background with a mint card.
+
 The template uses the same pine and mint as the charts.
 
 If Playwright is not installed, render the same template with headless Chrome at 1080 by 1080. Look at the result and confirm nothing is clipped.

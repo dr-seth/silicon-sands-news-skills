@@ -178,6 +178,8 @@ Use the bundled `scripts/generate_cover.py` script (or create cover.html + scree
 - **Subtitle**: Pine `#0f3d3e`, 52px, weight 700
 - **Brand mark**: "SILICON SANDS" in muted mint `#2f7f66`, 36px, bottom-right, letter-spacing 4px
 
+**TECH-EXTRA covers are inverted.** Same layout, opposite colours: mint background (`#7fd1ae`), pine card (`#0f3d3e`), white title, mint subtitle. Run the script with `--tech-extra`, or call `cover_html(title, subtitle, tech_extra=True)` when rendering with headless Chrome. Weekly covers stay pine background with a mint card.
+
 The title and subtitle come from the issue's own title and subtitle.
 
 **Rendering**: Use Playwright (Python) for headless HTML-to-PNG:

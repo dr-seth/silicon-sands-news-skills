@@ -7,7 +7,10 @@ Uses Playwright to render an HTML template to PNG.
 
 Usage:
     python generate_cover.py --title "Main Title" --subtitle "Subtitle Text"
-    python generate_cover.py --title "The Great AI Shakeout:" --subtitle "Phantom Unicorns & Valuation Theater"
+    python generate_cover.py --title "TECH-EXTRA: World Models" --subtitle "Who is building them" --tech-extra
+
+A weekly cover is a pine background with a mint card. A TECH-EXTRA cover is the
+same layout with the colours inverted: mint background, pine card, light text.
 
 Output:
     cover.png in the same directory as this script (or --output to specify path)
@@ -137,16 +140,36 @@ COVER_HTML_TEMPLATE = """<!DOCTYPE html>
 </html>"""
 
 
-def generate_cover(title: str, subtitle: str, output_path: str = None):
-    """Generate a Silicon Sands branded cover image."""
-    from playwright.sync_api import sync_playwright
+# TECH-EXTRA covers invert the weekly palette. Each pair is (weekly value, TECH-EXTRA value).
+TECH_EXTRA_INVERSION = [
+    ("#0f3d3e", "#7fd1ae"),            # pine and mint swap: background, card, subtitle, arrows
+    ("color: #000;", "color: #ffffff;"),   # title: black on mint becomes white on pine
+    ("#5fb893", "#0a2c2d"),            # card border
+    ("#3f9c78", "#2a6b6c"),            # bar motif
+    ("#2f7f66", "#b9c4c0"),            # SILICON SANDS mark
+]
 
+
+def cover_html(title: str, subtitle: str, tech_extra: bool = False) -> str:
+    """Return the cover HTML. Pass tech_extra=True for the inverted TECH-EXTRA cover."""
+    template = COVER_HTML_TEMPLATE
+    if tech_extra:
+        pine, mint = TECH_EXTRA_INVERSION[0]
+        template = template.replace(pine, "@@PINE@@").replace(mint, pine).replace("@@PINE@@", mint)
+        for weekly, inverted in TECH_EXTRA_INVERSION[1:]:
+            template = template.replace(weekly, inverted)
     # Escape HTML entities in user-provided text
     safe_title = html_module.escape(title)
     # Convert newlines or | to <br> for subtitle formatting
     safe_subtitle = html_module.escape(subtitle).replace("\\n", "<br>").replace("|", "<br>")
+    return template.format(title=safe_title, subtitle=safe_subtitle)
 
-    html_content = COVER_HTML_TEMPLATE.format(title=safe_title, subtitle=safe_subtitle)
+
+def generate_cover(title: str, subtitle: str, output_path: str = None, tech_extra: bool = False):
+    """Generate a Silicon Sands branded cover image."""
+    from playwright.sync_api import sync_playwright
+
+    html_content = cover_html(title, subtitle, tech_extra)
 
     script_dir = Path(__file__).parent.resolve()
     html_path = script_dir / "cover_temp.html"
@@ -179,6 +202,8 @@ if __name__ == "__main__":
     parser.add_argument("--title", required=True, help="Main title text")
     parser.add_argument("--subtitle", required=True, help="Subtitle text (use | or \\n for line breaks)")
     parser.add_argument("--output", default=None, help="Output PNG path (default: cover.png in skill dir)")
+    parser.add_argument("--tech-extra", action="store_true",
+                        help="Inverted colours for a TECH-EXTRA: mint background, pine card, light text")
     args = parser.parse_args()
 
-    generate_cover(args.title, args.subtitle, args.output)
+    generate_cover(args.title, args.subtitle, args.output, args.tech_extra)
